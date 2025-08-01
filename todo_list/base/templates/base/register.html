@@ -1,0 +1,27 @@
+{% extends 'base/main.html' %}
+{% block content %}
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Регистрация</title>
+    </head>
+    <body>
+        <div class="header-bar">
+            <h1>Регистрация</h1>
+        </div>
+
+        <div class="card-body">
+            <form action="" method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input class="button" type="submit" value="Зарегистрироваться">
+            </form>
+            <p class="card-text">Уже есть аккаунт? &#10230;<a class="button" href="{% url 'login' %}">Войти</a></p>
+        </div>
+    </body>
+    </html>
+{% endblock content %}

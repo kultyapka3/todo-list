@@ -1,0 +1,63 @@
+{% extends 'base/main.html' %}
+{% load pluralize_ru %}
+{% block content %}
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>To-Do List</title>
+    </head>
+    <body>
+        <div class="header-bar">
+            <div>
+                <h1>Привет, {{ request.user|title }}!</h1>
+                <h3>У Вас <i>{{ count }}</i> невыполненн{{ count|pluralize_ru:'ая,ые,ых' }} задач{{ count|pluralize_ru:'а,и,' }}.</h3>
+            </div>
+
+            {% if request.user.is_authenticated %}
+                <form action="{% url 'logout' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </div>
+
+        <div id="search-add-wrapper">
+            <form action="" method="GET" style="margin-top: 20px; display: flex;">
+                <input type="text" name="search_area" value="{{ search_input }}">
+                <input class="button" type="submit" value="Найти">
+            </form>
+            <a id="add-link" href="{% url 'task_create' %}">&#x2b;</a>
+        </div>
+
+        <div class="task-items-wrapper">
+            {% for task in tasks %}
+                <div class="task-wrapper">
+                    {% if task.complete %}
+                        <div class="task-title">
+                            <div class="task-complete-icon"></div>
+                            <i><s><a href="{% url 'task_update' task.id %}">{{ task }}</a></s></i>
+                        </div>
+                        <a class="delete-link" href="{% url 'task_delete' task.id %}">&#215;</a>
+                    {% else %}
+                        <div class="task-title">
+                            <div class="task-incomplete-icon"></div>
+                            <a href="{% url 'task_update' task.id %}">{{ task }}</a>
+                        </div>
+                        <a class="delete-link" href="{% url 'task_delete' task.id %}">&#215;</a>
+                    {% endif %}
+                </div>
+
+                {% empty %}
+                    <h3>У вас ещё нет задач</h3>
+            {% endfor %}
+        </div>
+    </body>
+    </html>
+{% endblock content %}
+
