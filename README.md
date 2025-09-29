@@ -5,6 +5,15 @@ Users can register, log in, and manage their tasks — create, edit, and delete 
 The app includes a custom template filter for correct Russian pluralization 
 (e.g., "1 task", "2 tasks", "5 tasks").
 
+### Login Page
+![Login](screenshots/login_page.png)
+
+### Main Page
+![Main](screenshots/main_page.png)
+
+### Tasks Addition Form
+![Form](screenshots/form_page.png)
+
 ---
 
 ## Features
